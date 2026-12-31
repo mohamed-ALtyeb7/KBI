@@ -22,7 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
       "Professional on-site device repair and IT services across the UAE. KBI technicians come to your home or office for phones, laptops, PCs, printers, TVs, CCTV, gaming consoles and more.",
     metadataBase: new URL("https://kbi.services"),
     icons: {
-      icon: '/favicon-32.png',
+      icon: [
+        { url: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' },
+        { url: '/favicon-32.png', type: 'image/png', sizes: '32x32' },
+      ],
       apple: '/apple-touch-icon.png',
     },
     openGraph: {
