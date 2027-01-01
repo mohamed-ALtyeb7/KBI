@@ -1,20 +1,6 @@
+import { publicMetadata } from "@/lib/seo-metadata"
 import type { Metadata } from "next"
 
-export const metadata: Metadata = {
-  title: { absolute: "من نحن | KBI Services لصيانة الأجهزة في الإمارات" },
-  description: "تعرّف على KBI Services وخدمات صيانة الأجهزة والدعم التقني الميداني للمنازل والشركات في جميع إمارات الدولة.",
-  alternates: {
-    canonical: "/ar/about",
-    languages: { en: "/about", ar: "/ar/about", "x-default": "/about" },
-  },
-  openGraph: {
-    title: "من نحن | KBI Services",
-    description: "صيانة أجهزة ودعم تقني ميداني للمنازل والشركات في جميع أنحاء الإمارات.",
-    url: "https://kbi.services/ar/about",
-    locale: "ar_AE",
-    alternateLocale: ["en_AE"],
-    type: "website",
-  },
-}
+export const metadata: Metadata = publicMetadata("من نحن | KBI Services لصيانة الأجهزة في الإمارات", "تعرّف على KBI Services وخدمات صيانة الأجهزة والدعم التقني الميداني للمنازل والشركات في جميع إمارات الدولة.", "/ar/about", "/about")
 
 export { default } from "../../about/page"

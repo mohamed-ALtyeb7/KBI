@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import { LocalizedLink as Link } from "@/components/localized-link"
 import { ArrowRight, Smartphone, Laptop, Printer, Tv, Gamepad2, Camera, MonitorUp, Wifi, Headset } from "lucide-react"
 import { useLanguage, useT } from "@/components/language-provider"
 import { devices } from "@/lib/data"

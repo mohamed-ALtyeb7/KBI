@@ -1,23 +1,8 @@
+import { publicMetadata } from "@/lib/seo-metadata"
 import { OrderTracker } from "@/components/order-tracker"
 import type { Metadata } from "next"
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Track Your Repair Order | KBI Services",
-  },
-  description: "Track the latest status of your KBI Services repair or technician appointment securely using your order details.",
-  alternates: {
-    canonical: "/track",
-    languages: { en: "/track", ar: "/ar/track", "x-default": "/track" },
-  },
-  robots: { index: true, follow: true },
-  openGraph: {
-    title: "Track Your Repair Order | KBI Services",
-    description: "Track the latest status of your KBI Services repair or technician appointment securely using your order details.",
-    url: "https://kbi.services/track",
-    type: "website",
-  },
-}
+export const metadata: Metadata = publicMetadata("Track Your Repair Order | KBI Services", "Track the latest status of your KBI Services repair or technician appointment securely using your order details.", "/track", "/ar/track")
 
 export default function TrackPage() {
   return (

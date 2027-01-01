@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/seo-metadata"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { FileCheck2, Mail, Phone } from "lucide-react"
@@ -5,17 +6,7 @@ import { getSiteContact } from "@/lib/site-contact"
 
 export const revalidate = 3600
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description: "Read the terms and conditions governing repair, technician, payment, warranty and on-site services provided by KBI Services.",
-  alternates: { canonical: "/terms" },
-  openGraph: {
-    title: "Terms & Conditions | KBI Services",
-    description: "Read the terms and conditions governing repair, technician, payment, warranty and on-site services provided by KBI Services.",
-    url: "/terms",
-    type: "website",
-  },
-}
+export const metadata: Metadata = publicMetadata("Terms & Conditions", "Read the terms and conditions governing repair, technician, payment, warranty and on-site services provided by KBI Services.", "/terms")
 
 const sections = [
   {

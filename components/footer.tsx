@@ -9,7 +9,7 @@ import { FaTiktok } from "react-icons/fa6"
 import { useLanguage, useT } from "@/components/language-provider"
 
 import { SiteContact } from "@/lib/site-contact"
-import Link from "next/link"
+import { LocalizedLink as Link } from "@/components/localized-link"
 
 interface FooterProps {
   contact: SiteContact

@@ -1,5 +1,7 @@
 "use client"
 
+import { SERVICE_FAQ } from "@/lib/service-faq"
+
 import Link from "next/link"
 import {
   ArrowRight,
@@ -33,19 +35,7 @@ const ARABIC_HIGHLIGHTS = [
   { title: "ضمان مكتوب", description: "تُوضح شروط الضمان للإصلاحات المؤهلة في سجل الخدمة." },
 ]
 
-const FAQ_EN = [
-  { question: "Does KBI provide this service at my location?", answer: "KBI accepts home and office service requests across all seven Emirates. The appointment window is confirmed after checking your exact location and technician availability." },
-  { question: "Will I receive a quote before the work begins?", answer: "Yes. The technician diagnoses the reported issue, explains the available options, and confirms the quote before paid work begins." },
-  { question: "Can the service be completed during one visit?", answer: "Many common requests can be completed on site, but timing depends on diagnosis, device condition, and parts availability." },
-  { question: "Is warranty coverage available?", answer: "Eligible repairs may include written warranty terms. Coverage and exclusions are recorded on the quote, invoice, or service record." },
-]
 
-const FAQ_AR = [
-  { question: "هل تقدم KBI هذه الخدمة في منطقتي؟", answer: "نستقبل طلبات الزيارة المنزلية والمكتبية في جميع إمارات الدولة السبع، ونؤكد الموعد بعد مراجعة الموقع وتوفر الفني." },
-  { question: "هل يتم تأكيد السعر قبل بدء العمل؟", answer: "نعم. يفحص الفني المشكلة ويشرح الخيارات المتاحة ويؤكد عرض السعر قبل بدء أي عمل مدفوع." },
-  { question: "هل يمكن إكمال الخدمة خلال زيارة واحدة؟", answer: "يمكن إكمال كثير من الطلبات في الموقع، وتعتمد المدة على نتيجة الفحص وحالة الجهاز وتوفر القطع." },
-  { question: "هل يوجد ضمان على الخدمة؟", answer: "قد تشمل الإصلاحات المؤهلة شروط ضمان مكتوبة، وتُسجل التغطية والاستثناءات في عرض السعر أو الفاتورة." },
-]
 
 export function ServiceSeoContent({
   service,
@@ -70,9 +60,9 @@ export function ServiceSeoContent({
     <main className="adaptive-theme-page min-h-screen bg-black pb-16 pt-24 text-white">
       <nav aria-label={isAr ? "مسار الصفحة" : "Breadcrumb"} className="container mx-auto mb-8 px-6">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-white/60">
-          <li><Link className="transition-colors hover:text-cyan-400" href="/">{isAr ? "الرئيسية" : "Home"}</Link></li>
+          <li><Link className="transition-colors hover:text-cyan-400" href={isAr ? "/ar" : "/"}>{isAr ? "الرئيسية" : "Home"}</Link></li>
           <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
-          <li><Link className="transition-colors hover:text-cyan-400" href="/services">{isAr ? "الخدمات" : "Services"}</Link></li>
+          <li><Link className="transition-colors hover:text-cyan-400" href={isAr ? "/ar/services" : "/services"}>{isAr ? "الخدمات" : "Services"}</Link></li>
           <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
           <li aria-current="page" className="text-white/90">{serviceName}</li>
         </ol>
@@ -92,10 +82,10 @@ export function ServiceSeoContent({
           </p>
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button asChild size="lg" className="h-14 w-full rounded-full bg-cyan-500 px-8 text-lg font-bold text-black hover:bg-cyan-400 sm:w-auto">
-              <Link href={`/book?device=${service.bookingParam}`}>{isAr ? `احجز ${serviceName}` : service.ctaText}</Link>
+              <Link href={`${isAr ? "/ar" : ""}/book?device=${service.bookingParam}`}>{isAr ? `احجز ${serviceName}` : service.ctaText}</Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="h-14 w-full rounded-full border-white/20 px-8 text-lg hover:bg-white/10 sm:w-auto">
-              <Link href="/contact">{isAr ? "اسألنا" : "Ask a Question"}</Link>
+              <Link href={isAr ? "/ar/contact" : "/contact"}>{isAr ? "اسألنا" : "Ask a Question"}</Link>
             </Button>
           </div>
         </div>
@@ -158,7 +148,7 @@ export function ServiceSeoContent({
         <div className="mx-auto max-w-4xl">
           <h2 className="mb-8 text-center text-3xl font-bold">{isAr ? "الأسئلة الشائعة" : "Frequently Asked Questions"}</h2>
           <div className="space-y-4">
-            {(isAr ? FAQ_AR : FAQ_EN).map((item) => (
+            {(isAr ? SERVICE_FAQ.ar : SERVICE_FAQ.en).map((item) => (
               <details key={item.question} className="rounded-2xl border border-white/10 bg-white/5 p-6 open:border-cyan-500/30">
                 <summary className="cursor-pointer font-bold text-white">{item.question}</summary>
                 <p className="mt-4 leading-7 text-white/70">{item.answer}</p>
@@ -175,7 +165,7 @@ export function ServiceSeoContent({
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           {UAE_LOCATIONS.map(([nameEn, nameAr, locationSlug]) => (
-            <Link key={locationSlug} href={`/locations/${locationSlug}`} className="rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold transition-colors hover:border-cyan-400 hover:text-cyan-400">
+            <Link key={locationSlug} href={`${isAr ? "/ar" : ""}/locations/${locationSlug}`} className="rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold transition-colors hover:border-cyan-400 hover:text-cyan-400">
               {isAr ? nameAr : nameEn}
             </Link>
           ))}
@@ -187,13 +177,13 @@ export function ServiceSeoContent({
           <h2 className="mb-6 text-2xl font-bold">{isAr ? "خدمات ذات صلة" : "Related Services"}</h2>
           <div className="mb-8 flex flex-wrap justify-center gap-3">
             {relatedServices.map((related) => (
-              <Link key={related.slug} href={`/services/${related.slug}`} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/20 px-5 py-3 text-sm font-semibold transition-colors hover:border-cyan-400 hover:text-cyan-400">
+              <Link key={related.slug} href={`${isAr ? "/ar" : ""}/services/${related.slug}`} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/20 px-5 py-3 text-sm font-semibold transition-colors hover:border-cyan-400 hover:text-cyan-400">
                 {isAr ? related.nameAr : related.nameEn}<ArrowRight className="h-4 w-4" />
               </Link>
             ))}
           </div>
           <Button asChild size="lg" className="rounded-full bg-cyan-500 px-8 font-bold text-black hover:bg-cyan-400">
-            <Link href={`/book?device=${service.bookingParam}`}>{isAr ? `احجز ${serviceName}` : service.ctaText}</Link>
+            <Link href={`${isAr ? "/ar" : ""}/book?device=${service.bookingParam}`}>{isAr ? `احجز ${serviceName}` : service.ctaText}</Link>
           </Button>
         </div>
       </section>

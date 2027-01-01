@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { publicMetadata } from "@/lib/seo-metadata"
 import { notFound } from "next/navigation"
 import { LocationSeoContent } from "@/components/location-seo-content"
 import { locations, UAE_EMIRATES } from "@/lib/locations"
@@ -25,12 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? `Professional on-site phone, laptop, computer, printer, TV and IT support in ${loc.name}. KBI technicians come directly to your home or office.`
     : `Professional on-site phone, laptop, computer and electronics repair in ${loc.name}, ${emirateName}, UAE. KBI technicians come directly to your door.`
 
-  return {
-    title, description,
-    alternates: { canonical: `/locations/${loc.slug}`, languages: { en: `/locations/${loc.slug}`, ar: `/ar/locations/${loc.slug}`, "x-default": `/locations/${loc.slug}` } },
-    openGraph: { title: `${title} | KBI Services`, description, url: `https://kbi.services/locations/${loc.slug}`, type: "website" },
-    twitter: { card: "summary_large_image", title: `${title} | KBI Services`, description },
-  }
+  return publicMetadata(title, description, `/locations/${loc.slug}`, `/ar/locations/${loc.slug}`)
 }
 
 export default async function LocationPage({ params }: Props) {

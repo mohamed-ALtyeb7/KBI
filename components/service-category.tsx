@@ -2,7 +2,7 @@
 
 import { GlassCard } from "@/components/ui/glass-card"
 import { ChevronRight } from "lucide-react"
-import Link from "next/link"
+import { LocalizedLink as Link } from "@/components/localized-link"
 import type { ReactNode } from "react"
 import { useLanguage, useT } from "@/components/language-provider"
 import { SERVICE_SLUG_MAP } from "@/lib/service-slugs"

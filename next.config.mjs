@@ -71,6 +71,9 @@ const nextConfig = {
       { source: '/en', destination: '/', permanent: true },
       { source: '/ar/guides/apple-watch-screen-battery-repair', destination: '/ar/services/apple-watch-repair', permanent: true },
       ...serviceRedirects,
+      ...serviceRedirects.map(({ source, destination, permanent }) => ({ source: `/ar${source}`, destination: `/ar${destination}`, permanent })),
+      { source: '/share/service/computer-repair', destination: '/services/computer-repair', permanent: true },
+      { source: '/share/service/tv-repair', destination: '/services/tv-repair', permanent: true },
     ]
   },
   async headers() {

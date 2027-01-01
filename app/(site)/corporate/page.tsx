@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/seo-metadata"
 import { SlidingLogoMarquee } from "@/components/sliding-logo-marquee"
 import { GlassCard } from "@/components/ui/glass-card"
 import { CorporateBookingForm } from "@/components/corporate-booking-form"
@@ -29,20 +30,7 @@ import { CorporateContractsSection } from "@/components/corporate-contracts"
 import { T } from "@/components/i18n-text"
 import { getSiteContact } from "@/lib/site-contact"
 
-export const metadata: Metadata = {
-  title: "Corporate IT Support & Maintenance Across the UAE",
-  description: "Professional corporate IT support, device maintenance, networking, CCTV and on-site technical services for businesses across the UAE.",
-  alternates: {
-    canonical: "/corporate",
-    languages: { en: "/corporate", ar: "/ar/corporate", "x-default": "/corporate" },
-  },
-  openGraph: {
-    title: "Corporate IT Support & Maintenance Across the UAE | KBI Services",
-    description: "Professional corporate IT support, device maintenance, networking, CCTV and on-site technical services for businesses across the UAE.",
-    url: "https://kbi.services/corporate",
-    type: "website",
-  },
-}
+export const metadata: Metadata = publicMetadata("Corporate IT Support & Maintenance Across the UAE", "Professional corporate IT support, device maintenance, networking, CCTV and on-site technical services for businesses across the UAE.", "/corporate", "/ar/corporate")
 
 export const dynamic = "force-static"
 

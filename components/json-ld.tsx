@@ -1,3 +1,4 @@
+import { SERVICES_SEO_DATA } from "@/lib/services-seo-data"
 import type { SiteContact } from "@/lib/site-contact"
 
 const serializeJsonLd = (value: unknown) =>
@@ -20,7 +21,7 @@ export function JsonLd({ contact }: { contact: SiteContact }) {
     logo: "https://kbi.services/apple-touch-icon.png",
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+971502491034",
+      telephone: contact.phone,
       contactType: "customer support",
       areaServed: "AE",
       availableLanguage: ["en", "ar"],
@@ -39,13 +40,8 @@ export function JsonLd({ contact }: { contact: SiteContact }) {
     parentOrganization: {
       "@id": "https://kbi.services/#organization",
     },
-    telephone: "+971502491034",
-    email: "support@kbi.services",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Abu Dhabi",
-      addressCountry: "AE",
-    },
+    telephone: contact.phone,
+    email: contact.email,
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -81,23 +77,9 @@ export function JsonLd({ contact }: { contact: SiteContact }) {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "On-Site Device Repair & IT Services",
-      itemListElement: [
-        "Mobile Phone Repair",
-        "Laptop Repair",
-        "Desktop Computer & PC Repair",
-        "Printer Maintenance & Repair",
-        "TV Repair",
-        "Monitor Repair",
-        "Tablet & iPad Repair",
-        "Apple Watch & Smartwatch Repair",
-        "Gaming Console Repair",
-        "CCTV Installation & Maintenance",
-        "Network Installation & Support",
-        "IT Support & Technical Assistance",
-        "TV Wall Mounting & Installation",
-      ].map((name) => ({
+      itemListElement: SERVICES_SEO_DATA.map((service) => ({
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name },
+        itemOffered: { "@type": "Service", name: service.name, url: `https://kbi.services/services/${service.slug}`, provider: { "@id": "https://kbi.services/#organization" } },
       })),
     },
   }
