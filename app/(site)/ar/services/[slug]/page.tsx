@@ -10,6 +10,29 @@ interface Props {
 
 const SITE_URL = "https://kbi.services"
 
+const priorityMetadata: Record<string, [string, string]> = {
+  "apple-watch-repair": [
+    "تصليح ساعة أبل في دبي وأبوظبي والإمارات",
+    "اطلب صيانة ساعة أبل وإصلاح الشاشة والبطارية والشحن في المنزل أو المكتب في دبي وأبوظبي والعين وباقي الإمارات."
+  ],
+  "gaming-console-repair": [
+    "تصليح بلايستيشن PS5 وإكس بوكس في الإمارات",
+    "اطلب صيانة بلايستيشن وإكس بوكس لأعطال HDMI والطاقة والحرارة في أبوظبي ودبي والعين وباقي الإمارات."
+  ],
+  "tv-repair": [
+    "تصليح شاشات التلفزيون في المنزل بالإمارات",
+    "صيانة التلفزيونات في المنزل لأعطال الصورة والإضاءة والصوت والطاقة في أبوظبي ودبي والعين وباقي الإمارات."
+  ],
+  "monitor-repair": [
+    "صيانة شاشات الكمبيوتر والألعاب في الإمارات",
+    "فحص وإصلاح أعطال الصورة والطاقة والمنافذ لشاشات الكمبيوتر والألعاب في أبوظبي ودبي والعين وباقي الإمارات."
+  ],
+  "computer-repair": [
+    "تصليح الكمبيوتر في المنزل والمكتب بالإمارات",
+    "اطلب صيانة الكمبيوتر المكتبي وإصلاح أعطال ويندوز والأجهزة والأداء في أبوظبي ودبي والعين وباقي الإمارات."
+  ]
+}
+
 export const revalidate = 86400
 
 export function generateStaticParams() {
@@ -23,17 +46,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const arabicPath = `/ar/services/${service.slug}`
   const englishPath = `/services/${service.slug}`
-  const title = `${service.arabic.name} في جميع أنحاء الإمارات`
+  const [title, description] = priorityMetadata[service.slug] ?? [`${service.arabic.name} في جميع أنحاء الإمارات`, service.arabic.description]
   return {
     title,
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
-    description: service.arabic.description,
+    description,
     alternates: { canonical: arabicPath, languages: { en: englishPath, ar: arabicPath, "x-default": englishPath } },
     openGraph: {
-      title: `${title} | KBI Services`, description: service.arabic.description,
+      title: `${title} | KBI Services`, description,
       url: `${SITE_URL}${arabicPath}`, locale: "ar_AE", alternateLocale: ["en_AE"], type: "website",
     },
-    twitter: { card: "summary_large_image", title: `${title} | KBI Services`, description: service.arabic.description },
+    twitter: { card: "summary_large_image", title: `${title} | KBI Services`, description },
   }
 }
 
