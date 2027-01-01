@@ -10,6 +10,29 @@ interface Props {
 
 const SITE_URL = "https://kbi.services"
 
+const priorityMetadata: Record<string, [string, string]> = {
+  "apple-watch-repair": [
+    "Apple Watch Repair in Dubai, Abu Dhabi & UAE",
+    "Apple Watch screen, battery and charging repair at your home or office in Dubai, Abu Dhabi, Al Ain and across the UAE. Request a quote from KBI."
+  ],
+  "gaming-console-repair": [
+    "PS5, PlayStation & Xbox Repair in UAE",
+    "Book PlayStation, PS5 and Xbox repair for HDMI, power and overheating issues in Abu Dhabi, Dubai, Al Ain and across the UAE."
+  ],
+  "tv-repair": [
+    "On-Site TV Repair in Abu Dhabi, Dubai & UAE",
+    "Request home TV repair for screen, backlight, sound and power faults in Abu Dhabi, Dubai, Al Ain and across the UAE."
+  ],
+  "monitor-repair": [
+    "Computer & Gaming Monitor Repair in UAE",
+    "On-site computer and gaming monitor diagnostics for display, power and port faults across Abu Dhabi, Dubai, Al Ain and the UAE."
+  ],
+  "computer-repair": [
+    "On-Site Computer & PC Repair in UAE",
+    "Book desktop PC and computer repair for hardware, Windows and performance issues in Abu Dhabi, Dubai, Al Ain and across the UAE."
+  ]
+}
+
 export const revalidate = 86400
 
 export function generateStaticParams() {
@@ -22,23 +45,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getServiceBySlug(legacyDestination ?? slug)
   if (!service) return {}
 
+  const [title, description] = priorityMetadata[service.slug] ?? [service.seoTitle, service.metaDescription]
   const canonicalPath = `/services/${service.slug}`
   return {
-    title: service.seoTitle,
+    title,
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
-    description: service.metaDescription,
+    description,
     alternates: {
       canonical: canonicalPath,
       languages: { en: canonicalPath, ar: `/ar${canonicalPath}`, "x-default": canonicalPath },
     },
     openGraph: {
-      title: `${service.seoTitle} | KBI Services`,
-      description: service.metaDescription,
+      title: `${title} | KBI Services`,
+      description,
       url: `${SITE_URL}${canonicalPath}`,
       type: "website",
       locale: "en_AE",
     },
-    twitter: { card: "summary_large_image", title: `${service.seoTitle} | KBI Services`, description: service.metaDescription },
+    twitter: { card: "summary_large_image", title: `${title} | KBI Services`, description },
   }
 }
 
