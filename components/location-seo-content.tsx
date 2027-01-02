@@ -51,12 +51,12 @@ export function LocationSeoContent({
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button asChild size="lg" className="h-14 px-8 text-lg rounded-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold w-full sm:w-auto">
-              <Link href={`/book?address=${encodeURIComponent(isAr ? `${location.nameAr}، ${emirateAr}` : location.name)}`}>
+              <Link href={`${isAr ? "/ar" : ""}/book?address=${encodeURIComponent(isAr ? `${location.nameAr}، ${emirateAr}` : location.name)}`}>
                 {isAr ? `احجز فنيًا في ${locationName}` : `Book Technician in ${location.name}`}
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="h-14 px-8 text-lg rounded-full border-white/20 hover:bg-white/10 w-full sm:w-auto">
-              <Link href="/services">{isAr ? "عرض جميع الخدمات" : "View All Services"}</Link>
+              <Link href={isAr ? "/ar/services" : "/services"}>{isAr ? "عرض جميع الخدمات" : "View All Services"}</Link>
             </Button>
           </div>
         </div>
@@ -96,7 +96,7 @@ export function LocationSeoContent({
         <h2 className="mb-7 text-center text-2xl font-bold">{isAr ? "مناطق خدمة أخرى" : "Other Service Areas"}</h2>
         <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-3">
           {nearbyLocations.map((item) => (
-            <Link key={item.slug} href={`/locations/${item.slug}`} className="rounded-full border border-white/15 px-5 py-2.5 text-white/70 hover:border-cyan-400 hover:text-cyan-400">
+            <Link key={item.slug} href={`${isAr ? "/ar" : ""}/locations/${item.slug}`} className="rounded-full border border-white/15 px-5 py-2.5 text-white/70 hover:border-cyan-400 hover:text-cyan-400">
               {isAr ? item.nameAr : item.name}
             </Link>
           ))}

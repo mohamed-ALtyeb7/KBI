@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/seo-metadata"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { LockKeyhole, Mail, Phone, ShieldCheck } from "lucide-react"
@@ -5,17 +6,7 @@ import { getSiteContact } from "@/lib/site-contact"
 
 export const revalidate = 3600
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Read the KBI Services Privacy Policy and learn how personal, booking and service information is collected, used and protected.",
-  alternates: { canonical: "/privacy" },
-  openGraph: {
-    title: "Privacy Policy | KBI Services",
-    description: "Read the KBI Services Privacy Policy and learn how personal, booking and service information is collected, used and protected.",
-    url: "https://kbi.services/privacy",
-    type: "website",
-  },
-}
+export const metadata: Metadata = publicMetadata("Privacy Policy", "Read the KBI Services Privacy Policy and learn how personal, booking and service information is collected, used and protected.", "/privacy")
 
 const policySections = [
   {

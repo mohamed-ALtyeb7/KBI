@@ -1,7 +1,7 @@
 "use client"
 
 import { ArrowRight, MessageCircle, Phone } from "lucide-react"
-import Link from "next/link"
+import { LocalizedLink as Link } from "@/components/localized-link"
 import { useT } from "@/components/language-provider"
 import { Button } from "@/components/ui/button"
 import { useSiteContact } from "@/components/contact-provider"

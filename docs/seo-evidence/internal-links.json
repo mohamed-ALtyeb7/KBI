@@ -1,0 +1,357 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/about",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/account-deletion",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/about",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/book",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/contact",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/corporate",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/locations/abu-dhabi",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/locations/ajman",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/locations/al-reem-island",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/locations/downtown-dubai",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/locations/dubai",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/locations/dubai-marina",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/locations/fujairah",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/locations/khalifa-city",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/locations/ras-al-khaimah",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/locations/sharjah",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/locations/umm-al-quwain",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/locations/yas-island",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/apple-watch-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/cctv",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/computer-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/gaming-console-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/gaming-pc-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/gaming-pc-upgrade",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/it-support",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/laptop-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/mobile-phone-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/monitor-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/network-support",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/printer-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/tablet-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/tv-installation",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/services/tv-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/ar/track",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/book",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/contact",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/corporate",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/locations/abu-dhabi",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/locations/ajman",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/locations/al-reem-island",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/locations/downtown-dubai",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/locations/dubai",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/locations/dubai-marina",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/locations/fujairah",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/locations/khalifa-city",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/locations/ras-al-khaimah",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/locations/sharjah",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/locations/umm-al-quwain",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/locations/yas-island",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/privacy",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/apple-watch-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/cctv",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/computer-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/gaming-console-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/gaming-pc-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/gaming-pc-upgrade",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/it-support",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/laptop-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/mobile-phone-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/monitor-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/network-support",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/printer-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/tablet-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/tv-installation",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/services/tv-repair",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/terms",
+    "status": 200,
+    "location": null
+  },
+  {
+    "path": "/track",
+    "status": 200,
+    "location": null
+  }
+]

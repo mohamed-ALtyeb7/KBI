@@ -1,23 +1,9 @@
+import { publicMetadata } from "@/lib/seo-metadata"
 import { AboutContent } from "@/components/about-content"
 import type { Metadata } from "next"
 import { getSiteContact } from "@/lib/site-contact"
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "About KBI Services | On-Site Repair Across the UAE",
-  },
-  description: "Learn about KBI Services, providing professional on-site device repair and IT solutions for homes, offices and businesses across all seven Emirates of the UAE.",
-  alternates: {
-    canonical: "/about",
-    languages: { en: "/about", ar: "/ar/about", "x-default": "/about" },
-  },
-  openGraph: {
-    title: "About KBI Services | On-Site Repair Across the UAE",
-    description: "Learn about KBI Services, providing professional on-site device repair and IT solutions for homes, offices and businesses across all seven Emirates of the UAE.",
-    url: "https://kbi.services/about",
-    type: "website",
-  },
-}
+export const metadata: Metadata = publicMetadata("About KBI Services | On-Site Repair Across the UAE", "Learn about KBI Services, providing professional on-site device repair and IT solutions for homes, offices and businesses across all seven Emirates of the UAE.", "/about", "/ar/about")
 
 export default async function AboutPage() {
   const contact = await getSiteContact()

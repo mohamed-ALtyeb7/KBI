@@ -1,0 +1,74 @@
+[
+  {
+    "path": "/services/mobile",
+    "status": 308,
+    "location": "/services/mobile-phone-repair",
+    "noindex": false
+  },
+  {
+    "path": "/ar/services/mobile",
+    "status": 308,
+    "location": "/ar/services/mobile-phone-repair",
+    "noindex": false
+  },
+  {
+    "path": "/share/service/computer-repair",
+    "status": 308,
+    "location": "/services/computer-repair",
+    "noindex": false
+  },
+  {
+    "path": "/share/service/tv-repair",
+    "status": 308,
+    "location": "/services/tv-repair",
+    "noindex": false
+  },
+  {
+    "path": "/services/nonexistent-kbi-seo-check",
+    "status": 404,
+    "location": null,
+    "noindex": true
+  },
+  {
+    "path": "/ar/services/nonexistent-kbi-seo-check",
+    "status": 404,
+    "location": null,
+    "noindex": true
+  },
+  {
+    "path": "/locations/nonexistent-kbi-seo-check",
+    "status": 404,
+    "location": null,
+    "noindex": true
+  },
+  {
+    "path": "/ar/locations/nonexistent-kbi-seo-check",
+    "status": 404,
+    "location": null,
+    "noindex": true
+  },
+  {
+    "path": "/admin",
+    "status": 307,
+    "location": "/admin/login",
+    "noindex": false
+  },
+  {
+    "path": "/admin/login",
+    "status": 200,
+    "location": null,
+    "noindex": false
+  },
+  {
+    "path": "/offline",
+    "status": 200,
+    "location": null,
+    "noindex": true
+  },
+  {
+    "path": "/no-cache-example",
+    "status": 200,
+    "location": null,
+    "noindex": true
+  }
+]

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { publicMetadata } from "@/lib/seo-metadata"
 import { notFound } from "next/navigation"
 import { LocationSeoContent } from "@/components/location-seo-content"
 import { locations, UAE_EMIRATES } from "@/lib/locations"
@@ -27,12 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const { location, emirateAr } = context
   const title = `صيانة الأجهزة في ${location.nameAr} | KBI Services`
-  const description = `صيانة ميدانية للهواتف واللابتوب والكمبيوتر والطابعات والتلفزيونات ودعم تقنية المعلومات في ${location.nameAr}، ${emirateAr}.`
-  return {
-    title: { absolute: title }, description,
-    alternates: { canonical: `/ar/locations/${location.slug}`, languages: { en: `/locations/${location.slug}`, ar: `/ar/locations/${location.slug}`, "x-default": `/locations/${location.slug}` } },
-    openGraph: { title, description, url: `https://kbi.services/ar/locations/${location.slug}`, locale: "ar_AE", alternateLocale: ["en_AE"], type: "website" },
-  }
+  const area = location.nameAr === emirateAr ? location.nameAr : `${location.nameAr}، ${emirateAr}`
+  const description = `صيانة الهواتف واللابتوب والكمبيوتر والطابعات والتلفزيونات ودعم تقنية المعلومات في منزلك أو مكتبك في ${area}. يُؤكد الموعد حسب الموقع وتوفر الفني.`
+  return publicMetadata(title, description, `/ar/locations/${location.slug}`, `/locations/${location.slug}`)
 }
 
 export default async function ArabicLocationPage({ params }: Props) {
@@ -49,7 +47,7 @@ export default async function ArabicLocationPage({ params }: Props) {
       description: `خدمات تشخيص وصيانة أجهزة ودعم تقني ميداني في ${location.nameAr}، ${emirateAr}.`,
       provider: { "@id": "https://kbi.services/#organization" },
       areaServed: { "@type": "AdministrativeArea", name: `${location.nameAr}، ${emirateAr}، الإمارات العربية المتحدة` },
-      availableLanguage: ["ar", "en"],
+      availableChannel: { "@type": "ServiceChannel", availableLanguage: ["ar", "en"] },
     },
     {
       "@context": "https://schema.org", "@type": "BreadcrumbList",

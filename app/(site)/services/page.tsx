@@ -1,4 +1,5 @@
-import Link from "next/link"
+import { publicMetadata } from "@/lib/seo-metadata"
+import { LocalizedLink as Link } from "@/components/localized-link"
 import { T } from "@/components/i18n-text"
 import type React from "react"
 
@@ -9,24 +10,7 @@ import { devices } from "@/lib/data"
 import { Smartphone, Laptop, Printer, Monitor, Tv, Watch, Gamepad2, Camera, MonitorUp } from "lucide-react"
 import type { Metadata } from "next"
 
-export const metadata: Metadata = {
-  title: "Device Repair & IT Services Across the UAE",
-  description: "Explore KBI Services for professional phone, laptop, PC, printer, TV, gaming console, CCTV, networking and IT support across all seven Emirates of the UAE.",
-  alternates: {
-    canonical: "/services",
-    languages: {
-      en: "/services",
-      ar: "/ar/services",
-      "x-default": "/services",
-    },
-  },
-  openGraph: {
-    title: "Device Repair & IT Services Across the UAE | KBI Services",
-    description: "Explore KBI Services for professional phone, laptop, PC, printer, TV, gaming console, CCTV, networking and IT support across all seven Emirates of the UAE.",
-    url: "https://kbi.services/services",
-    type: "website",
-  },
-}
+export const metadata: Metadata = publicMetadata("Device Repair & IT Services Across the UAE", "Explore KBI Services for professional phone, laptop, PC, printer, TV, gaming console, CCTV, networking and IT support across all seven Emirates of the UAE.", "/services", "/ar/services")
 
 const iconMap: Record<string, React.ReactNode> = {
   Smartphone: <Smartphone className="w-8 h-8" />,

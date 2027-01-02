@@ -1,14 +1,10 @@
+import { publicMetadata } from "@/lib/seo-metadata"
 import type { Metadata } from "next"
 import { CheckCircle2, ShieldCheck } from "lucide-react"
 
 import { AccountDeletionForm } from "@/components/account-deletion-form"
 
-export const metadata: Metadata = {
-  title: "Delete KBI Technician Account",
-  description: "Request permanent deletion of a KBI Technician account and associated profile data.",
-  alternates: { canonical: "/account-deletion" },
-  robots: { index: true, follow: true },
-}
+export const metadata: Metadata = publicMetadata("Delete KBI Technician Account", "Request permanent deletion of a KBI Technician account and associated profile data.", "/account-deletion")
 
 export default function AccountDeletionPage() {
   return (

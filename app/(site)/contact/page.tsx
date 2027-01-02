@@ -1,22 +1,8 @@
+import { publicMetadata } from "@/lib/seo-metadata"
 import { ContactContent } from "@/components/contact-content"
 import type { Metadata } from "next"
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Contact KBI Services | Device Repair & IT Support UAE",
-  },
-  description: "Contact KBI Services for professional on-site device repair and IT support across Abu Dhabi, Dubai, Sharjah, Ajman, Ras Al Khaimah, Fujairah and Umm Al Quwain.",
-  alternates: {
-    canonical: "/contact",
-    languages: { en: "/contact", ar: "/ar/contact", "x-default": "/contact" },
-  },
-  openGraph: {
-    title: "Contact KBI Services | Device Repair & IT Support UAE",
-    description: "Contact KBI Services for professional on-site device repair and IT support across Abu Dhabi, Dubai, Sharjah, Ajman, Ras Al Khaimah, Fujairah and Umm Al Quwain.",
-    url: "https://kbi.services/contact",
-    type: "website",
-  },
-}
+export const metadata: Metadata = publicMetadata("Contact KBI Services | Device Repair & IT Support UAE", "Contact KBI Services for professional on-site device repair and IT support across Abu Dhabi, Dubai, Sharjah, Ajman, Ras Al Khaimah, Fujairah and Umm Al Quwain.", "/contact", "/ar/contact")
 
 import { getSiteContact } from "@/lib/site-contact"
 
