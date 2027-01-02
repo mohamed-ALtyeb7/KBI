@@ -1,13 +1,25 @@
 // Read-only crawl of public sitemap pages; never requests customer/admin APIs.
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+const run = promisify(execFile)
 const [baseArg, output] = process.argv.slice(2)
 const base = baseArg.replace(/\/$/, '')
 const decode = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
 const attrs = s => Object.fromEntries([...s.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m => [m[1], decode(m[2])]))
-const get = async url => { const r = await fetch(url, {signal:AbortSignal.timeout(60000), headers:{'User-Agent':'KBI-SEO-Audit/1.0'}}); return {status:r.status, final:r.url, text:await r.text()} }
+const get = async url => {
+  if (process.env.VERCEL_CLI_PATH) {
+    const {stdout}=await run(process.execPath,[process.env.VERCEL_CLI_PATH,'curl',new URL(url).pathname,'--deployment',base,'--scope','omar41oa43-3103s-projects','--','--silent','--write-out','\n%{http_code}'],{maxBuffer:10*1024*1024,timeout:60000})
+    const split=stdout.lastIndexOf('\n')
+    return {status:Number(stdout.slice(split+1).trim()),final:url,text:stdout.slice(0,split)}
+  }
+  const r = await fetch(url, {signal:AbortSignal.timeout(60000), headers:{'User-Agent':'KBI-SEO-Audit/1.0'}})
+  return {status:r.status, final:r.url, text:await r.text()}
+}
 const sitemap = (await get(`${base}/sitemap.xml`)).text
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => decode(m[1]))
+if (!urls.length) throw new Error('No sitemap URLs found; check authentication or response before crawling')
 const pages = []
 for (let i=0; i<urls.length; i+=4) {
   pages.push(...await Promise.all(urls.slice(i,i+4).map(async url => {

@@ -9,7 +9,15 @@ for(const width of [390,1440]) for(const theme of ['light','dark']) for(const ro
   await context.addInitScript(t=>localStorage.setItem('kbi-theme',t),theme)
   const page=await context.newPage()
   const response=await page.goto(base+route,{waitUntil:'networkidle'})
+  await page.waitForFunction(expected=>document.documentElement.lang===expected,route.startsWith('/ar')?'ar':'en')
   await page.evaluate(()=>document.fonts.ready)
+  // Wait for lazy translation and motion-driven layout to settle before measuring.
+  await page.waitForFunction(() => {
+    const state=window.__seoLayoutState??={height:0,text:'',since:performance.now()}
+    const height=document.documentElement.scrollHeight, text=document.querySelector('#main-content')?.textContent
+    if(state.height!==height||state.text!==text) Object.assign(state,{height,text,since:performance.now()})
+    return performance.now()-state.since>1000
+  })
   await page.screenshot({path:`docs/seo-evidence/${label}/${route.replaceAll('/','_')}-${width}-${theme}.png`,fullPage:true,animations:'disabled'})
   results.push({route,width,theme,status:response.status(),...await page.evaluate(()=>({lang:document.documentElement.lang,dir:document.documentElement.dir,overflow:document.documentElement.scrollWidth>innerWidth+1,text:document.querySelector('#main-content')?.innerText}))})
   await context.close()

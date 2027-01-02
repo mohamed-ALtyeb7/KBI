@@ -1,0 +1,210 @@
+[
+  {
+    "name": "_ar_corporate-1440-dark.png",
+    "sameDimensions": true,
+    "before": [
+      1440,
+      6929
+    ],
+    "after": [
+      1440,
+      6929
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_ar_corporate-1440-light.png",
+    "sameDimensions": true,
+    "before": [
+      1440,
+      6929
+    ],
+    "after": [
+      1440,
+      6929
+    ],
+    "percent": 0.02047553759561264
+  },
+  {
+    "name": "_ar_corporate-390-dark.png",
+    "sameDimensions": true,
+    "before": [
+      390,
+      9899
+    ],
+    "after": [
+      390,
+      9899
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_ar_corporate-390-light.png",
+    "sameDimensions": true,
+    "before": [
+      390,
+      9899
+    ],
+    "after": [
+      390,
+      9899
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_ar_services_printer-repair-1440-dark.png",
+    "sameDimensions": true,
+    "before": [
+      1440,
+      3910
+    ],
+    "after": [
+      1440,
+      3910
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_ar_services_printer-repair-1440-light.png",
+    "sameDimensions": true,
+    "before": [
+      1440,
+      3910
+    ],
+    "after": [
+      1440,
+      3910
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_ar_services_printer-repair-390-dark.png",
+    "sameDimensions": true,
+    "before": [
+      390,
+      7517
+    ],
+    "after": [
+      390,
+      7517
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_ar_services_printer-repair-390-light.png",
+    "sameDimensions": true,
+    "before": [
+      390,
+      7517
+    ],
+    "after": [
+      390,
+      7517
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_corporate-1440-dark.png",
+    "sameDimensions": true,
+    "before": [
+      1440,
+      6905
+    ],
+    "after": [
+      1440,
+      6905
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_corporate-1440-light.png",
+    "sameDimensions": true,
+    "before": [
+      1440,
+      6905
+    ],
+    "after": [
+      1440,
+      6905
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_corporate-390-dark.png",
+    "sameDimensions": true,
+    "before": [
+      390,
+      9927
+    ],
+    "after": [
+      390,
+      9927
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_corporate-390-light.png",
+    "sameDimensions": true,
+    "before": [
+      390,
+      9927
+    ],
+    "after": [
+      390,
+      9927
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_services_printer-repair-1440-dark.png",
+    "sameDimensions": true,
+    "before": [
+      1440,
+      4446
+    ],
+    "after": [
+      1440,
+      4446
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_services_printer-repair-1440-light.png",
+    "sameDimensions": true,
+    "before": [
+      1440,
+      4446
+    ],
+    "after": [
+      1440,
+      4446
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_services_printer-repair-390-dark.png",
+    "sameDimensions": true,
+    "before": [
+      390,
+      8564
+    ],
+    "after": [
+      390,
+      8564
+    ],
+    "percent": 0
+  },
+  {
+    "name": "_services_printer-repair-390-light.png",
+    "sameDimensions": true,
+    "before": [
+      390,
+      8564
+    ],
+    "after": [
+      390,
+      8564
+    ],
+    "percent": 0
+  }
+]
